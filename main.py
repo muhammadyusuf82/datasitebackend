@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 
 from database import get_db, init_db, seed_db
 
-app = FastAPI(title="DataSite Academy API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="DataSite Academy API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
