@@ -8,7 +8,6 @@ from typing import Optional, List, Any
 import json
 import uuid
 from datetime import datetime
-from contextlib import asynccontextmanager
 
 from database import get_db, init_db, seed_db
 
@@ -381,12 +380,11 @@ async def delete_item(table: str, item_id: str):
 
 
 # --- Startup ---
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Startup
+@app.on_event("startup")
+async def startup():
     init_db()
     seed_db()
-    yield
+
 
 if __name__ == "__main__":
     import uvicorn
